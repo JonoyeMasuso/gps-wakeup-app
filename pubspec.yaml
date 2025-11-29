@@ -1,0 +1,34 @@
+name: gps_wakeup_app
+description: Aplicación GPS con servicios en segundo plano.
+publish_to: 'none' 
+version: 1.0.0+1
+
+# Estándar de programación 2025: Compatible con Flutter 3.x y Dart 3.x
+environment:
+  sdk: '>=3.0.0 <4.0.0' 
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # PAQUETES CLAVE (Versiones Modernas para V2 Embedding)
+  geolocator: ^14.0.2
+  geolocator_android: ^5.0.0
+  device_info_plus: ^12.2.0
+  vibration: ^3.0.0 # Versión que resuelve el conflicto de compilación V1
+  volume_controller: ^3.0.0 # Usado en native_alarm_controller
+  path_provider: ^2.1.3 
+  shared_preferences: ^2.2.3 
+
+  # PAQUETES DE SERVICIO EN SEGUNDO PLANO (FALTANTES EN EL INTENTO ANTERIOR)
+  flutter_background_service: ^5.1.0
+  flutter_background_service_android: ^6.3.1
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0 
+
+flutter:
+  uses-material-design: true

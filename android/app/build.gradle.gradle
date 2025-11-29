@@ -1,0 +1,67 @@
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterRoot = localProperties.getProperty('flutter.sdk')
+if (flutterRoot == null) {
+    throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
+}
+
+// ************** MOVED TO HERE: Apply the plugin AFTER defining flutterRoot **************
+apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
+// ***************************************************************************************
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+// Apply other plugins
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+
+
+android {
+    namespace "com.example.gps_wakeup_app"
+    
+    // Now 'flutter' object is available because the plugin was applied above
+    compileSdk flutter.compileSdkVersion 
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+    
+    defaultConfig {
+        applicationId "com.example.gps_wakeup_app"
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+        multiDexEnabled true 
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+// Bloque de referencia de Flutter
+flutter {
+    source '../..'
+}
+
+dependencies {
+    // La dependencia de Kotlin
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10" 
+}
